@@ -70,7 +70,6 @@ export class ChallengeComponent implements OnInit {
 
     ngOnInit() {
         this.getDistance();
-
     }
 
     /* Note: I would typically implement & manage data streams through the use of Subjects, Behavior Subjects,
@@ -99,7 +98,6 @@ export class ChallengeComponent implements OnInit {
         }
     }
 
-    // Using static methods to enable single-file execution
     manhattanDistance(colXCount: number, colYCount: number, n: number, positivePointArray: [number, number][]): ManhattanDistanceOutput {
         const starttime: number = Date.now();
         let endtime: number;
@@ -112,7 +110,6 @@ export class ChallengeComponent implements OnInit {
             totalRuntime = `${((endtime - starttime) / 1000)}s`;
             throw new Error('Invalid grid parameters');
         } else {
-
             const neighborhoodGrid = this.createGrid(defaultValues.x, defaultValues.y);
             // Store as set with string type to ensure handling of duplicates for cases with multiple positivePoint arrays
             let neighborPoints: Set<string> = new Set();
@@ -150,7 +147,6 @@ export class ChallengeComponent implements OnInit {
         }
     }
 
-
     createGrid(width: number, height: number) {
         const grid: any[] = Array(Math.abs(height)).fill('').map(() => Array(Math.abs(width)).fill(' \u00B7 '));
         return grid;
@@ -164,7 +160,6 @@ export class ChallengeComponent implements OnInit {
             } else {
                 grid[y][x] = char;
             }
-
         }
     }
 

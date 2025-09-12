@@ -1,5 +1,4 @@
 import { Routes } from '@angular/router';
-
 import {ChallengeComponent} from "../components/challenge.component";
 
 export const routes: Routes = [
