@@ -27,6 +27,9 @@
  *        (e.g., Haversine for spherical distance calculation for geographic mapping)
  */
 
+import {Component, OnInit} from "@angular/core";
+import {NgClass} from "@angular/common";
+
 interface Points {
     points: [number, number][];
 }
@@ -42,6 +45,7 @@ interface ManhattanDistanceInputs {
 interface ManhattanDistanceOutput {
     distance: number;
     runtime: string;
+    grid: any;
 }
 
 const defaultValues: ManhattanDistanceInputs = {
@@ -51,14 +55,52 @@ const defaultValues: ManhattanDistanceInputs = {
     positivePoints: [[5, 5]]
 };
 
-export class ManhattanDistanceService {
+@Component({
+    selector: 'app-challenge',
+    standalone: true,
+    templateUrl: './challenge.component.html',
+    styleUrls: ['./challenge.component.scss'],
+    imports: [NgClass]
+})
+export class ChallengeComponent implements OnInit {
+    distance?: any;
+    grid: any;
+    constructor() {
+    }
+
+    ngOnInit() {
+        this.getDistance();
+
+    }
+
     /* Note: I would typically implement & manage data streams through the use of Subjects, Behavior Subjects,
     * Event Emitters, Observables, and Subscribers.
     * For the purposes of this challenge, I chose to go with the simplest solution.
     * */
 
+    getDistance(): any {
+        try {
+            const mdResponse = this.manhattanDistance(
+                defaultValues.x,
+                defaultValues.y,
+                defaultValues.n,
+                defaultValues.positivePoints
+            );
+            console.log(
+                'Manhattan Distance Output:', mdResponse
+            );
+            this.distance = mdResponse.distance;
+            this.grid = mdResponse.grid.map((row:any) =>
+                row.trim().split(/\s+/).filter((cell:any) => cell.length > 0));
+            console.log(this.grid)
+            return mdResponse;
+        } catch {
+            console.error(`Error: Invalid grid parameters \nendtime: ${Date.now()}`);
+        }
+    }
+
     // Using static methods to enable single-file execution
-    static manhattanDistance(colXCount: number, colYCount: number, n: number, positivePointArray: [number, number][]): ManhattanDistanceOutput {
+    manhattanDistance(colXCount: number, colYCount: number, n: number, positivePointArray: [number, number][]): ManhattanDistanceOutput {
         const starttime: number = Date.now();
         let endtime: number;
         let totalRuntime: string;
@@ -71,7 +113,7 @@ export class ManhattanDistanceService {
             throw new Error('Invalid grid parameters');
         } else {
 
-            const neighborhoodGrid = ManhattanDistanceService.createGrid(defaultValues.x, defaultValues.y);
+            const neighborhoodGrid = this.createGrid(defaultValues.x, defaultValues.y);
             // Store as set with string type to ensure handling of duplicates for cases with multiple positivePoint arrays
             let neighborPoints: Set<string> = new Set();
             for (let i = 0; i < positivePointArray.length; i++) {
@@ -90,7 +132,7 @@ export class ManhattanDistanceService {
             console.log('Neighborhood Points: ', neighborPoints.values(), 'Neighborhood Distance: ', neighborPoints.size);
 
             neighborPoints.forEach(neighborPoint => {
-                ManhattanDistanceService.plotPoint(
+                this.plotPoint(
                     neighborhoodGrid,
                     Number(neighborPoint.split(',')[1]),
                     Number(neighborPoint.split(',')[0]),
@@ -98,26 +140,26 @@ export class ManhattanDistanceService {
                 );
             });
 
-            ManhattanDistanceService.printGrid(neighborhoodGrid);
+            this.printGrid(neighborhoodGrid);
 
             endtime = Date.now();
             totalRuntime = `${((endtime - starttime) / 1000000)}ms`;
             console.log('endtime: ', endtime);
             console.log('total runtime: ', totalRuntime);
-            return {distance: neighborPoints.size, runtime: totalRuntime};
+            return {distance: neighborPoints.size, runtime: totalRuntime, grid: this.drawGrid(neighborhoodGrid)};
         }
     }
 
 
-    static createGrid(width: number, height: number) {
+    createGrid(width: number, height: number) {
         const grid: any[] = Array(Math.abs(height)).fill('').map(() => Array(Math.abs(width)).fill(' \u00B7 '));
         return grid;
     }
 
-    static plotPoint(grid: Array<any>, x: number, y: number, char: any) {
+    plotPoint(grid: Array<any>, x: number, y: number, char: any) {
         if (y >= 0 && y < grid.length && x >= 0 && x < grid[y].length) {
             const point: [number, number] = [y, x];
-            if (ManhattanDistanceService.findPointInPointsArray(defaultValues.positivePoints, point)) {
+            if (this.findPointInPointsArray(defaultValues.positivePoints, point)) {
                 grid[y][x] = ' X ';
             } else {
                 grid[y][x] = char;
@@ -126,29 +168,25 @@ export class ManhattanDistanceService {
         }
     }
 
-    static printGrid(grid: any) {
+    printGrid(grid: any) {
         for (let y = 0; y < grid.length; y++) {
             console.log(grid[y].join(' '));
         }
     }
 
-    static findPointInPointsArray(allPointsArr: number[][], point: [number, number]): boolean {
+    drawGrid(grid: any) {
+        let gridExport = [];
+        for (let y = 0; y < grid.length; y++) {
+            gridExport.push(grid[y].join(' '));
+        }
+        return gridExport;
+    }
+
+    findPointInPointsArray(allPointsArr: number[][], point: [number, number]): boolean {
         return allPointsArr.some(([pointY, pointX]: number[]): boolean => pointY === point[0] && pointX === point[1]);
     }
 
 }
 
-try {
-    console.log(
-        'Manhattan Distance Output:',
-        ManhattanDistanceService.manhattanDistance(
-            defaultValues.x,
-            defaultValues.y,
-            defaultValues.n,
-            defaultValues.positivePoints
-        ),
-    );
-} catch {
-    console.error(`Error: Invalid grid parameters \nendtime: ${Date.now()}`);
-}
+
 

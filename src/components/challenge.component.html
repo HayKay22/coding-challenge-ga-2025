@@ -1,0 +1,19 @@
+<div class="grid-container">
+    <div [style.grid-template-columns]="'repeat(' + this.grid[0]?.length + ', 1fr)'" class="grid">
+        @for (row of this.grid; track $index) {
+            <div class="grid-row">
+                @for (cell of row; track $index) {
+                    <div class="grid-cell"
+                        [ngClass]="{
+                          'cell-dot': cell === '·',
+                          'cell-plus': cell === '+',
+                          'cell-x': cell === 'X'
+                        }"
+                    >
+                        {{ cell }}
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

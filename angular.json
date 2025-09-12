@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "anagram-client": {
+    "coding-challenge-general-atomics": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -13,9 +13,9 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist/neighborhoodsApp",
-            "index": "index.html",
-            "browser": "main.ts",
+            "outputPath": "dist/codingChallengeGeneralAtomics",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
             "polyfills": [
               "zone.js"
             ],
@@ -28,7 +28,7 @@
               }
             ],
             "styles": [
-              "styles.scss"
+              "src/styles.scss"
             ]
           },
           "configurations": {
@@ -63,10 +63,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "anagram-client:build:production"
+              "buildTarget": "coding-challenge-general-atomics:build:production"
             },
             "development": {
-              "buildTarget": "anagram-client:build:development"
+              "buildTarget": "coding-challenge-general-atomics:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -89,7 +89,7 @@
               }
             ],
             "styles": [
-              "styles.scss"
+              "src/styles.scss"
             ]
           }
         }

@@ -22,7 +22,9 @@
     "typeCheckHostBindings": true,
     "strictTemplates": true
   },
-  "files": [],
+  "files": [
+    "src/app/app.component.ts"
+  ],
   "references": [
     {
       "path": "./tsconfig.app.json"
