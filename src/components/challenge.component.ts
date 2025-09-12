@@ -14,8 +14,8 @@
  *      - handles empty distance
  *      - handles abnormal and invalid grid dimensions
  *      - handles negative distance value
- *      - runtime averages seconds e-9 for provided examples, seconds e-8 for grid 100x100 with 10 central points &
- *        distance = 10, and seconds e-6 for grid 1000x1000 with 100 central points and distance = 50
+ *      - runtime averages 4ms for provided examples, 8ms for grid 100x100 with 10 central points &
+ *        distance = 10, and 12ms for grid 1000x1000 with 100 central points and distance = 50
  * 2. Debugging Visualization:
  *      - Logs visual representation of grid in console
  * Considerations:
@@ -109,7 +109,7 @@ export class ChallengeComponent implements OnInit {
 
         if (Math.sign(colXCount) < 0 || Math.sign(colYCount) < 0 || (colXCount === 0 && colYCount === 0) || n < 0) {
             endtime = Date.now();
-            totalRuntime = `${((endtime - starttime) / 1000000)}ms`;
+            totalRuntime = `${((endtime - starttime) / 1000)}s`;
             throw new Error('Invalid grid parameters');
         } else {
 
@@ -143,7 +143,7 @@ export class ChallengeComponent implements OnInit {
             this.printGrid(neighborhoodGrid);
 
             endtime = Date.now();
-            totalRuntime = `${((endtime - starttime) / 1000000)}ms`;
+            totalRuntime = `${((endtime - starttime) / 1000)}s`;
             console.log('endtime: ', endtime);
             console.log('total runtime: ', totalRuntime);
             return {distance: neighborPoints.size, runtime: totalRuntime, grid: this.drawGrid(neighborhoodGrid)};
